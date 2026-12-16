@@ -124,9 +124,10 @@ GitHub Actions (every 6 hours: 06:30, 12:30, 18:30, 00:30 Sri Lanka time)
          skip if URL or normalised headline already stored
        append new rows to data/raw/YYYY-MM.csv
   └─ python scripts/stats.py   # regenerate STATS.md
-  └─ commit "data: daily headlines YYYY-MM-DD" only if something changed
+  └─ hold new headlines in the Actions cache
+  └─ on Sunday: commit "data: weekly headlines YYYY-MM-DD" if something changed
   └─ python scripts/source_alerts.py   # open/close an issue for feeds that keep failing
-  └─ rebuild and deploy the website (deploy-site.yml)
+  └─ after that commit: rebuild and deploy the website (deploy-site.yml)
 ```
 
 - **One failing source never stops the others.** Each feed and each source is
@@ -170,7 +171,7 @@ Every headline links to the publisher's own article.
 - **Search** runs in the browser over a small JSON index. Queries and headlines are
   normalised the same way as the corpus (NFC, ZWJ removed), so typing `ශ්රී`
   without a ZWJ still finds `ශ්‍රී`.
-- **Deploys** after every daily collection, on changes to `site/`, or manually
+- **Deploys** after the weekly data commit, on changes to `site/`, or manually
   from the Actions tab.
 
 ## Cleaning
